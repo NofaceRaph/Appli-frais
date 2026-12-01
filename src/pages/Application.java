@@ -72,6 +72,11 @@ public class Application extends javax.swing.JFrame {
             }
         });
 
+        list.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                listFocusGained(evt);
+            }
+        });
         jScrollPane1.setViewportView(list);
 
         jLabel1.setText("Recherche");
@@ -135,6 +140,10 @@ public class Application extends javax.swing.JFrame {
     private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_rechercheActionPerformed
+
+    private void listFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_listFocusGained
+        
+    }//GEN-LAST:event_listFocusGained
 
     /**
      * @param args the command line arguments
