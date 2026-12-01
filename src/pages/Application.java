@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package pages;
-
+import javax.swing.JList;
+import projet_frais.AccesBDD;
 /**
  *
  * @author tboyer
@@ -15,6 +16,8 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
+        //AccesBDD moi = new AccesBDD();
+        //list = (JList<String>) moi.getlesVisiteurs();
     }
 
     /**
@@ -32,6 +35,7 @@ public class Application extends javax.swing.JFrame {
         recherche = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         list = new javax.swing.JList<>();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -49,7 +53,6 @@ public class Application extends javax.swing.JFrame {
             }
         });
 
-        recherche.setText("Recherche");
         recherche.addContainerListener(new java.awt.event.ContainerAdapter() {
             public void componentAdded(java.awt.event.ContainerEvent evt) {
                 rechercheComponentAdded(evt);
@@ -62,6 +65,8 @@ public class Application extends javax.swing.JFrame {
         });
 
         jScrollPane1.setViewportView(list);
+
+        jLabel1.setText("Recherche");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -81,12 +86,17 @@ public class Application extends javax.swing.JFrame {
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jScrollPane1)
-                        .addContainerGap())))
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(25, 25, 25)
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addGap(3, 3, 3)
                 .addComponent(recherche, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -106,7 +116,7 @@ public class Application extends javax.swing.JFrame {
 
     private void btConsulterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btConsulterActionPerformed
      consulter cons = new consulter();
-     cons.setVisible(true);  
+     cons.setVisible(true);  //vers la page consulter
     }//GEN-LAST:event_btConsulterActionPerformed
 
     private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
@@ -117,7 +127,7 @@ public class Application extends javax.swing.JFrame {
     private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_rechercheActionPerformed
-
+    
     /**
      * @param args the command line arguments
      */
@@ -126,6 +136,7 @@ public class Application extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btConsulter;
     private javax.swing.JButton btnAjouter;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JList<String> list;

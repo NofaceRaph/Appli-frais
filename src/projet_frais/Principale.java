@@ -5,6 +5,8 @@
 package projet_frais;
 
 import java.sql.*;
+import pages.Application;
+import pages.consulter;
 
 /**
  *
@@ -33,9 +35,34 @@ public class Principale {
                     System.out.println(nom + " - " + prenom + " - " + login);
                 }
             }*/
-            moi.ajoutVisiteur("a28","Guy","Maupassant","15 avenue de la paix","29000","Quimper",Date.valueOf("2000-02-15"));
+           // moi.ajoutVisiteur("a28","Guy","Maupassant","15 avenue de la paix","29000","Quimper",Date.valueOf("2000-02-15"));
         } 
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(consulter.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(consulter.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(consulter.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(consulter.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run(){
+                new Application().setVisible(true);
+            }
+        });
     }
+
         
 }
     
