@@ -211,8 +211,8 @@ public class consulter extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new ajouter().setVisible(true);
+            public void run() 
+                new Application().setVisible(true);
             }
         });
     }
