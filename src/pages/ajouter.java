@@ -65,6 +65,8 @@ public class ajouter extends javax.swing.JFrame {
             }
         });
 
+        dateVisiteur.setText("0000-00-00");
+
         idVisiteur.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 idVisiteurActionPerformed(evt);
