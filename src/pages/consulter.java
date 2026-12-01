@@ -150,8 +150,7 @@ public class consulter extends javax.swing.JFrame {
                         .addComponent(dateEmbauche)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnReturn)
-                        .addGap(115, 115, 115))))
-        );
+                        .addGap(115, 115, 115)));
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
