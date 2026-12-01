@@ -179,7 +179,7 @@ public class consulter extends javax.swing.JFrame {
     private void btnReturnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnActionPerformed
         //ferme cosculter et ouvre application        
         dispose();
-        Application.
+        //Application.
     }//GEN-LAST:event_btnReturnActionPerformed
 
     /**
@@ -212,7 +212,7 @@ public class consulter extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new consulter().setVisible(true);
+                new Application().setVisible(true);
             }
         });
     }

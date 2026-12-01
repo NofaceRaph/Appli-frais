@@ -109,7 +109,8 @@ public class Application extends javax.swing.JFrame {
     }//GEN-LAST:event_btConsulterActionPerformed
 
     private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
-        btnAjouter = (btnAjouter) evt.getSource(ajouter.java);   //vers page ajouter   
+     ajouter aj = new ajouter();
+     aj.setVisible(true);            //vers page ajouter   
     }//GEN-LAST:event_btnAjouterActionPerformed
 
     private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
