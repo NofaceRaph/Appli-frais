@@ -4,6 +4,15 @@
  */
 package pages;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Vector;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.DefaultListModel;
+import javax.swing.table.DefaultTableModel;
+import projet_frais.AccesBDD;
+
 /**
  *
  * @author tboyer
@@ -15,6 +24,8 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
+        Lister();
+        
     }
 
     /**
@@ -32,6 +43,7 @@ public class Application extends javax.swing.JFrame {
         recherche = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         list = new javax.swing.JList<>();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -49,7 +61,6 @@ public class Application extends javax.swing.JFrame {
             }
         });
 
-        recherche.setText("Recherche");
         recherche.addContainerListener(new java.awt.event.ContainerAdapter() {
             public void componentAdded(java.awt.event.ContainerEvent evt) {
                 rechercheComponentAdded(evt);
@@ -61,7 +72,14 @@ public class Application extends javax.swing.JFrame {
             }
         });
 
+        list.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                listFocusGained(evt);
+            }
+        });
         jScrollPane1.setViewportView(list);
+
+        jLabel1.setText("Recherche");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -71,7 +89,7 @@ public class Application extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 89, Short.MAX_VALUE)
+                        .addGap(0, 79, Short.MAX_VALUE)
                         .addComponent(btConsulter)
                         .addGap(45, 45, 45)
                         .addComponent(btnAjouter)
@@ -79,6 +97,9 @@ public class Application extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(recherche)
                         .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jScrollPane1)
                         .addContainerGap())))
@@ -86,11 +107,13 @@ public class Application extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(25, 25, 25)
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addGap(3, 3, 3)
                 .addComponent(recherche, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAjouter)
                     .addComponent(btConsulter))
@@ -118,6 +141,10 @@ public class Application extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_rechercheActionPerformed
 
+    private void listFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_listFocusGained
+        
+    }//GEN-LAST:event_listFocusGained
+
     /**
      * @param args the command line arguments
      */
@@ -126,9 +153,34 @@ public class Application extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btConsulter;
     private javax.swing.JButton btnAjouter;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JList<String> list;
     private javax.swing.JTextField recherche;
     // End of variables declaration//GEN-END:variables
+
+            
+    public void Lister(){
+        AccesBDD moi = new AccesBDD();
+        ResultSet rs = moi.getlesVisiteurs();
+        
+        DefaultListModel listModel = new DefaultListModel();
+        
+        try{
+            while (rs.next()){
+                listModel.addElement(rs.getString(1));
+                listModel.addElement(rs.getString(2));
+                listModel.addElement(rs.getString(3));
+                listModel.addElement(rs.getString(4));
+                listModel.addElement(rs.getString(5));
+                listModel.addElement(rs.getString(6));
+                listModel.addElement(rs.getString(7));
+                listModel.addElement(rs.getString(8));
+                listModel.addElement(rs.getDate(9));
+            }} catch (SQLException ex){
+                Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        list.setModel(listModel);
+    }
 }
