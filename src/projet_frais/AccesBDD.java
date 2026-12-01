@@ -105,13 +105,13 @@ public class AccesBDD {
    public String genererLogin(String prenom, String nom) throws SQLException{
        String login = prenom.substring(0,1).toLowerCase()+nom.toLowerCase().replaceAll("\\s+", "");
        String loginCandidat = login;
-        int compteur = 1;
+       int compteur = 1;
 
-        // Tant que le login existe dans la table visiteur, on ajoute un chiffre à la fin
-        while (loginExiste(loginCandidat)) {
+       // Tant que le login existe dans la table visiteur, on ajoute un chiffre à la fin
+       while (loginExiste(loginCandidat)) {
             loginCandidat = login + compteur;
             compteur++;
-        }
+       }
 
     return loginCandidat;
    }
