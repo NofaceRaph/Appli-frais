@@ -102,9 +102,34 @@ public class AccesBDD {
        return mdp;
    }
    // Génère un login aléatoire
-   public String genererLogin(String prenom, String nom){
-       String login = prenom.substring(0,1).toLowerCase()+nom.toLowerCase();
-       return login;
+   public String genererLogin(String prenom, String nom) throws SQLException{
+       String login = prenom.substring(0,1).toLowerCase()+nom.toLowerCase().replaceAll("\\s+", "");
+       String loginCandidat = login;
+        int compteur = 1;
+
+        // Tant que le login existe dans la table visiteur, on ajoute un chiffre à la fin
+        while (loginExiste(loginCandidat)) {
+            loginCandidat = login + compteur;
+            compteur++;
+        }
+
+    return loginCandidat;
    }
    
+    // Vérifie si le login existe déjà dans la table visiteur
+    private boolean loginExiste(String login) throws SQLException {
+         String sql = "SELECT COUNT(*) FROM visiteur WHERE login = ?";
+         try (PreparedStatement statement = connexion.prepareStatement(sql)) {
+             statement.setString(1, login);
+             try (ResultSet result = statement.executeQuery()) {
+                 if (result.next()) {
+                     return result.getInt(1) > 0;
+                 }
+             }
+         }
+         return false;
+     }
+   
 }
+            
+    
