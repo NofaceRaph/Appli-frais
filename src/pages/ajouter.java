@@ -216,8 +216,7 @@ public class ajouter extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRetour)
                     .addComponent(jButton1))
-                .addContainerGap(46, Short.MAX_VALUE))
-        );
+                .addContainerGap(46, Short.MAX_VALUE));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
