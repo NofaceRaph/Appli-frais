@@ -66,6 +66,22 @@ public class AccesBDD {
        return result;
    }
    
+   // Sélectionne un visiteur dans la BDD
+   public ResultSet getVisiteur(String id){
+       ResultSet result = null;
+       String sql = "SELECT * FROM visiteur WHERE id = ?";
+        try {
+            PreparedStatement statement = connexion.prepareStatement(sql);
+            statement.setString(1,id);
+            result = statement.executeQuery();
+            return result;
+        }
+        catch (SQLException ex) {
+            Logger.getLogger(AccesBDD.class.getName()).log(Level.SEVERE, null, ex);
+        }
+       return result;
+   }
+   
    // Ajoute un visiteur dans la BDD
    public int ajoutVisiteur(String id, String nom,String prenom,String adresse,String cp,String ville,Date dateEmbauche){
        String sql="INSERT INTO visiteur (id, nom, prenom, login, mdp, adresse, cp, ville, dateEmbauche) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";

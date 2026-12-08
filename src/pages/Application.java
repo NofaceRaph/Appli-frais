@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import projet_frais.AccesBDD;
 
@@ -128,8 +129,16 @@ public class Application extends javax.swing.JFrame {
     }//GEN-LAST:event_rechercheComponentAdded
 
     private void btConsulterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btConsulterActionPerformed
-     consulter cons = new consulter();
-     cons.setVisible(true);  
+     int ligne =jTable1.getSelectedRow();
+     
+     if (ligne != -1){
+         String idSelectionne = jTable1.getValueAt(ligne, 0).toString();
+         consulter cons = new consulter(idSelectionne);
+        cons.setVisible(true); 
+     }else{
+    
+     JOptionPane.showMessageDialog(this, "Veuillez sélectionner une ligne.");
+     }
     }//GEN-LAST:event_btConsulterActionPerformed
 
     private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
@@ -181,39 +190,3 @@ public class Application extends javax.swing.JFrame {
         }
     }
 }
-/*public void Lister(){
-        try {
-            AccesBDD moi = new AccesBDD();
-            ResultSet rs;
-            rs = moi.getlesVisiteurs();
-            
-            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
-            if(rs.first()){
-                Object[] visiteur = new Object[9];
-                    visiteur[0]=rs.getString(1);
-                    visiteur[1]=rs.getString(2);
-                    visiteur[2]=rs.getString(3);
-                    visiteur[3]=rs.getString(4);
-                    visiteur[4]=rs.getString(5);
-                    visiteur[5]=rs.getString(6);
-                    visiteur[6]=rs.getString(7);
-                    visiteur[7]=rs.getString(8);
-                    visiteur[8]=rs.getDate(9);
-                    tableModel.addRow(visiteur);
-                while(rs.next()){
-                    visiteur[0]=rs.getString(1);
-                    visiteur[1]=rs.getString(2);
-                    visiteur[2]=rs.getString(3);
-                    visiteur[3]=rs.getString(4);
-                    visiteur[4]=rs.getString(5);
-                    visiteur[5]=rs.getString(6);
-                    visiteur[6]=rs.getString(7);
-                    visiteur[7]=rs.getString(8);
-                    visiteur[8]=rs.getDate(9);
-                    tableModel.addRow(visiteur);   
-                }
-            }
-        } catch (SQLException ex) {
-            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }*/
