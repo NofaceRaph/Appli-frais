@@ -8,10 +8,8 @@ import projet_frais.AccesBDD;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Vector;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.DefaultListModel;
 import javax.swing.table.DefaultTableModel;
 import projet_frais.AccesBDD;
 
@@ -45,9 +43,9 @@ public class Application extends javax.swing.JFrame {
         btnAjouter = new javax.swing.JButton();
         btConsulter = new javax.swing.JButton();
         recherche = new javax.swing.JTextField();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        list = new javax.swing.JList<>();
         jLabel1 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -76,14 +74,17 @@ public class Application extends javax.swing.JFrame {
             }
         });
 
-        list.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                listFocusGained(evt);
-            }
-        });
-        jScrollPane1.setViewportView(list);
-
         jLabel1.setText("Recherche");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Nom", "Prenom"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -92,19 +93,20 @@ public class Application extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 79, Short.MAX_VALUE)
-                        .addComponent(btConsulter)
-                        .addGap(45, 45, 45)
-                        .addComponent(btnAjouter)
-                        .addGap(107, 107, 107))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(recherche)
-                        .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(recherche))
+                        .addContainerGap())))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(68, 68, 68)
+                .addComponent(btConsulter)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
+                .addComponent(btnAjouter)
+                .addGap(72, 72, 72))
                         .addComponent(jScrollPane1)
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
@@ -119,12 +121,12 @@ public class Application extends javax.swing.JFrame {
                 .addGap(3, 3, 3)
                 .addComponent(recherche, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAjouter)
-                    .addComponent(btConsulter))
-                .addGap(16, 16, 16))
+                    .addComponent(btConsulter)
+                    .addComponent(btnAjouter))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -149,10 +151,6 @@ public class Application extends javax.swing.JFrame {
     }//GEN-LAST:event_rechercheActionPerformed
     
 
-    private void listFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_listFocusGained
-        
-    }//GEN-LAST:event_listFocusGained
-
     /**
      * @param args the command line arguments
      */
@@ -162,33 +160,70 @@ public class Application extends javax.swing.JFrame {
     private javax.swing.JButton btConsulter;
     private javax.swing.JButton btnAjouter;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JList<String> list;
+    private javax.swing.JTable jTable1;
     private javax.swing.JTextField recherche;
     // End of variables declaration//GEN-END:variables
 
-            
     public void Lister(){
-        AccesBDD moi = new AccesBDD();
-        ResultSet rs = moi.getlesVisiteurs();
-        
-        DefaultListModel listModel = new DefaultListModel();
-        
-        try{
-            while (rs.next()){
-                listModel.addElement(rs.getString(1));
-                listModel.addElement(rs.getString(2));
-                listModel.addElement(rs.getString(3));
-                listModel.addElement(rs.getString(4));
-                listModel.addElement(rs.getString(5));
-                listModel.addElement(rs.getString(6));
-                listModel.addElement(rs.getString(7));
-                listModel.addElement(rs.getString(8));
-                listModel.addElement(rs.getDate(9));
-            }} catch (SQLException ex){
-                Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+        try {
+            AccesBDD moi = new AccesBDD();
+            ResultSet rs;
+            rs = moi.getlesVisiteurs();
+            
+            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
+            if(rs.first()){
+                Object[] visiteur = new Object[3];
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    tableModel.addRow(visiteur);
+                while(rs.next()){
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    tableModel.addRow(visiteur);   
+                }
             }
-        list.setModel(listModel);
+        } catch (SQLException ex) {
+            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 }
+/*public void Lister(){
+        try {
+            AccesBDD moi = new AccesBDD();
+            ResultSet rs;
+            rs = moi.getlesVisiteurs();
+            
+            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
+            if(rs.first()){
+                Object[] visiteur = new Object[9];
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    visiteur[3]=rs.getString(4);
+                    visiteur[4]=rs.getString(5);
+                    visiteur[5]=rs.getString(6);
+                    visiteur[6]=rs.getString(7);
+                    visiteur[7]=rs.getString(8);
+                    visiteur[8]=rs.getDate(9);
+                    tableModel.addRow(visiteur);
+                while(rs.next()){
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    visiteur[3]=rs.getString(4);
+                    visiteur[4]=rs.getString(5);
+                    visiteur[5]=rs.getString(6);
+                    visiteur[6]=rs.getString(7);
+                    visiteur[7]=rs.getString(8);
+                    visiteur[8]=rs.getDate(9);
+                    tableModel.addRow(visiteur);   
+                }
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }*/
