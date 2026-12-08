@@ -175,6 +175,9 @@ public class Application extends javax.swing.JFrame {
     private javax.swing.JTextField recherche;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Fais une liste des visiteurs
+     */
     public void Lister(){
         try {
             AccesBDD moi = new AccesBDD();

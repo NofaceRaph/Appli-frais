@@ -8,7 +8,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.DefaultListModel;
 import projet_frais.AccesBDD;
 
 /**
@@ -19,11 +18,16 @@ public class consulter extends javax.swing.JFrame {
 
     /**
      * Creates new form consulter
+     * @param idSelectionne l'id de la ligne selectionne dans l'application
      */
     public consulter(int idSelectionne) {
         initComponents();
     }
     
+    /**
+     *
+     * @param idSelectionne l'id de la ligne selectionne dans l'application
+     */
     public consulter(String idSelectionne) {
         initComponents();
         Info(idSelectionne);
@@ -212,6 +216,10 @@ public class consulter extends javax.swing.JFrame {
     private javax.swing.JLabel prenom;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     *
+     * @param idVisiteur l'id du Visiteur
+     */
     public void Info(String idVisiteur){
         AccesBDD moi = new AccesBDD();
         ResultSet rs = moi.getVisiteur(idVisiteur);

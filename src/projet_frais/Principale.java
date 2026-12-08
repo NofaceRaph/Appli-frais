@@ -5,7 +5,6 @@
 package projet_frais;
 
 import java.sql.*;
-import pages.Application;
 import pages.Connexion;
 import pages.consulter;
 
@@ -17,6 +16,7 @@ public class Principale {
 
     /**
      * @param args the command line arguments
+     * @throws java.sql.SQLException SQL
      */
     public static void main(String[] args) throws SQLException {
         

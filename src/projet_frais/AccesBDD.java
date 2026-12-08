@@ -54,15 +54,15 @@ public class AccesBDD {
     
     /**
      *
-     * @return
+     * @return la connexion
      */
     public Connection getConnection(){
        return connexion;
    }
 
     /**
-     *Renvoie les visiteurs dans la BDD
-     * @return
+     *
+     * @return Renvoie les visiteurs dans la BDD
      */
    public ResultSet getlesVisiteurs(){
        ResultSet result = null;
@@ -81,9 +81,9 @@ public class AccesBDD {
    
 
     /**
-     * Renvoie un visiteur dans la BDD
-     * @param id
-     * @return
+     * 
+     * @param id id du visiteur
+     * @return Renvoie un visiteur dans la BDD
      */
    public ResultSet getVisiteur(String id){
        ResultSet result = null;
@@ -103,14 +103,14 @@ public class AccesBDD {
 
     /**
      *Ajoute un visiteur dans la BDD
-     * @param id
-     * @param nom
-     * @param prenom
-     * @param adresse
-     * @param cp
-     * @param ville
-     * @param dateEmbauche
-     * @return
+     * @param id id du visiteur
+     * @param nom nom du visiteur
+     * @param prenom prenom du visiteur
+     * @param adresse adresse du visiteur
+     * @param cp code postal
+     * @param ville ville où habite
+     * @param dateEmbauche date de début
+     * @return Renvoie une ligne à ajouter dans la BDD
      */
    public int ajoutVisiteur(String id, String nom,String prenom,String adresse,String cp,String ville,Date dateEmbauche){
        String sql="INSERT INTO visiteur (id, nom, prenom, login, mdp, adresse, cp, ville, dateEmbauche) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -138,7 +138,7 @@ public class AccesBDD {
 
     /**
      * Génère un mot de passe aleatoire
-     * @return
+     * @return Renvoie le mot de passe générer aléatoirement
      */
    public StringBuilder genererMDP(){
        String c = "abcdefghijklmnopqrstuvwxyz0123456789";
@@ -153,10 +153,10 @@ public class AccesBDD {
 
     /**
      * Génère un login aléatoire
-     * @param prenom
-     * @param nom
-     * @return
-     * @throws SQLException
+     * @param prenom prenom Renvoie les visiteurs dans la BDD
+     * @param nom nom du visiteur
+     * @return Renvoie le login générer avec le nom et prénom
+     * @throws SQLException SQL
      */
    public String genererLogin(String prenom, String nom) throws SQLException{
        String login = prenom.substring(0,1).toLowerCase()+nom.toLowerCase().replaceAll("\\s+", "");
@@ -189,10 +189,10 @@ public class AccesBDD {
 
     /**
      * Renvoie un utilisateur dans la BDD
-     * @param login
-     * @param mdp
-     * @return
-     * @throws SQLException
+     * @param login login de l'utilisateur
+     * @param mdp mdp de l'utilisateur
+     * @return Renvoie le login et mot de passe de l'utilisateur
+     * @throws SQLException SQL
      */
     public ResultSet getUtilisateur(String login,String mdp)throws SQLException{
         String sql = "SELECT login, mdp FROM utilRH WHERE login = ? AND mdp = ?";

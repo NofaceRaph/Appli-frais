@@ -30,7 +30,7 @@ public class ajouter extends javax.swing.JFrame {
     private void initComponents() {
 
         jSpinner1 = new javax.swing.JSpinner();
-        jLabel1 = new javax.swing.JLabel();
+        lblAjouter = new javax.swing.JLabel();
         nomVisiteur = new javax.swing.JTextField();
         prenomVisiteur = new javax.swing.JTextField();
         prenomVisiteur1 = new javax.swing.JTextField();
@@ -39,19 +39,19 @@ public class ajouter extends javax.swing.JFrame {
         idVisiteur = new javax.swing.JTextField();
         adresseVisiteur = new javax.swing.JTextField();
         villeVisiteur = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        lblId = new javax.swing.JLabel();
+        lblNom = new javax.swing.JLabel();
+        lblAdresse = new javax.swing.JLabel();
+        lblCp = new javax.swing.JLabel();
+        lblVille = new javax.swing.JLabel();
+        lblPrenom = new javax.swing.JLabel();
+        lblDate = new javax.swing.JLabel();
+        btnAjouter = new javax.swing.JButton();
         btnRetour = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Ajouter");
+        lblAjouter.setText("Ajouter");
 
         nomVisiteur.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -78,24 +78,24 @@ public class ajouter extends javax.swing.JFrame {
             }
         });
 
-        jLabel2.setText("Id");
+        lblId.setText("Id");
 
-        jLabel3.setText("Nom");
+        lblNom.setText("Nom");
 
-        jLabel4.setText("Adresse");
+        lblAdresse.setText("Adresse");
 
-        jLabel5.setText("Code Postal");
+        lblCp.setText("Code Postal");
 
-        jLabel6.setText("Ville");
+        lblVille.setText("Ville");
 
-        jLabel7.setText("Prenom");
+        lblPrenom.setText("Prenom");
 
-        jLabel8.setText("Date d'embauche");
+        lblDate.setText("Date d'embauche");
 
-        jButton1.setText("Ajouter");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnAjouter.setText("Ajouter");
+        btnAjouter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnAjouterActionPerformed(evt);
             }
         });
 
@@ -113,7 +113,7 @@ public class ajouter extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
+                    .addComponent(lblAjouter)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(17, 17, 17)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -123,10 +123,10 @@ public class ajouter extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(dateVisiteur)
-                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel2)
+                                    .addComponent(lblNom, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblAdresse, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(lblId)
                                     .addComponent(nomVisiteur)
                                     .addComponent(adresseVisiteur)
                                     .addComponent(idVisiteur))
@@ -135,18 +135,18 @@ public class ajouter extends javax.swing.JFrame {
                                     .addGroup(layout.createSequentialGroup()
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addGroup(layout.createSequentialGroup()
-                                                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(lblCp, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 75, Short.MAX_VALUE))
                                             .addGroup(layout.createSequentialGroup()
                                                 .addComponent(cpVisiteur)
                                                 .addGap(46, 46, 46)))
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(lblVille, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(btnAjouter, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                             .addComponent(villeVisiteur)))
                                     .addGroup(layout.createSequentialGroup()
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(lblPrenom, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(prenomVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGap(0, 0, Short.MAX_VALUE)))))))
                 .addGap(76, 76, 76))
@@ -155,37 +155,37 @@ public class ajouter extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
+                .addComponent(lblAjouter)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel2)
+                .addComponent(lblId)
                 .addGap(7, 7, 7)
                 .addComponent(idVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(1, 1, 1)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel7))
+                    .addComponent(lblNom, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPrenom))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(prenomVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(nomVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6))
+                    .addComponent(lblAdresse)
+                    .addComponent(lblCp)
+                    .addComponent(lblVille))
                 .addGap(4, 4, 4)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cpVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(villeVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(adresseVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel8)
+                .addComponent(lblDate)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(dateVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRetour)
-                    .addComponent(jButton1))
+                    .addComponent(btnAjouter))
                 .addContainerGap(46, Short.MAX_VALUE))
         );
 
@@ -200,7 +200,7 @@ public class ajouter extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_prenomVisiteurActionPerformed
     
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
         AccesBDD moi = new AccesBDD();
         moi.ajoutVisiteur(
                 idVisiteur.getText(),
@@ -211,7 +211,7 @@ public class ajouter extends javax.swing.JFrame {
                 villeVisiteur.getText(),
                 Date.valueOf(dateVisiteur.getText())
         );
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnAjouterActionPerformed
 
     private void idVisiteurActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_idVisiteurActionPerformed
         // TODO add your handling code here:
@@ -227,26 +227,35 @@ public class ajouter extends javax.swing.JFrame {
     }//GEN-LAST:event_dateVisiteurActionPerformed
 
     /**
-     * @param args the command line arguments
+     * @param cpVisiteur code postal du visiteur à ajouter
+     * @param dateVisiteur date de début du visiteur à ajouter
+     * @param idVisiteur id du visiteur à ajouter
+     * @param nomVisiteur nom du visiteur à ajouter
+     * @param prenomVisiteur prenom du visiteur à ajouter
+     * @param villeVisiteur ville où habite le visiteur à ajouter
+     * @param adresseVisiteur adresse du visiteur à ajouter
+     * @param btnRetour button pour revenir à la page principale
+     * @param btnAjouter button pour ajouter un visiteur
+     * 
      */
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField adresseVisiteur;
+    private javax.swing.JButton btnAjouter;
     private javax.swing.JButton btnRetour;
     private javax.swing.JTextField cpVisiteur;
     private javax.swing.JTextField dateVisiteur;
     private javax.swing.JTextField idVisiteur;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JSpinner jSpinner1;
+    private javax.swing.JLabel lblAdresse;
+    private javax.swing.JLabel lblAjouter;
+    private javax.swing.JLabel lblCp;
+    private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblId;
+    private javax.swing.JLabel lblNom;
+    private javax.swing.JLabel lblPrenom;
+    private javax.swing.JLabel lblVille;
     private javax.swing.JTextField nomVisiteur;
     private javax.swing.JTextField prenomVisiteur;
     private javax.swing.JTextField prenomVisiteur1;
