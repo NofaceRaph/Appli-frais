@@ -6,6 +6,7 @@ package projet_frais;
 
 import java.sql.*;
 import pages.Application;
+import pages.Connexion;
 import pages.consulter;
 
 /**
@@ -64,7 +65,7 @@ public class Principale {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run(){ 
-                new Application().setVisible(true);
+                new Connexion().setVisible(true);
             }
         });
     }

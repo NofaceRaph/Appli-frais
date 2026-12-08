@@ -145,7 +145,13 @@ public class AccesBDD {
          }
          return false;
      }
-   
-}
-            
     
+    public ResultSet getUtilisateur(String login,String mdp)throws SQLException{
+        String sql = "SELECT login, mdp FROM utilRH WHERE login = ? AND mdp = ?";
+        PreparedStatement statement = connexion.prepareStatement(sql);
+        statement.setString(1,login);
+        statement.setString(2,mdp);
+        return statement.executeQuery();
+   }
+    
+}  

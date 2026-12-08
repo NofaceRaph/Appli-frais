@@ -65,7 +65,12 @@ public class ajouter extends javax.swing.JFrame {
             }
         });
 
-        dateVisiteur.setText("0000-00-00");
+        dateVisiteur.setText("yyyy-mm-dd");
+        dateVisiteur.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dateVisiteurActionPerformed(evt);
+            }
+        });
 
         idVisiteur.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -216,6 +221,10 @@ public class ajouter extends javax.swing.JFrame {
     private void btnRetourActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetourActionPerformed
        dispose(); // TODO add your handling code here:
     }//GEN-LAST:event_btnRetourActionPerformed
+
+    private void dateVisiteurActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateVisiteurActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dateVisiteurActionPerformed
 
     /**
      * @param args the command line arguments
