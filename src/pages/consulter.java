@@ -216,7 +216,7 @@ public class consulter extends javax.swing.JFrame {
                         .addGap(10, 10, 10)
                         .addComponent(Ville)
                         .addGap(0, 0, Short.MAX_VALUE))));
-
+</DImensionLayout>
         jLabel9.getAccessibleContext().setAccessibleName("idPlein");
         nom.getAccessibleContext().setAccessibleName("nom");
         prenom.getAccessibleContext().setAccessibleName("Prenom");
