@@ -74,13 +74,10 @@ public class Application extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null}
+
             },
             new String [] {
-                "ID", "Nom", "Prenom", "Login", "MDP", "Adresse", "Cp", "Ville", "Date"
+                "ID", "Nom", "Prenom"
             }
         ));
         jScrollPane2.setViewportView(jTable1);
@@ -103,7 +100,7 @@ public class Application extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(68, 68, 68)
                 .addComponent(btConsulter)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 97, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
                 .addComponent(btnAjouter)
                 .addGap(72, 72, 72))
         );
@@ -167,8 +164,32 @@ public class Application extends javax.swing.JFrame {
             
             DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
             if(rs.first()){
-                Object[] visiteur = new Object[9];
+                Object[] visiteur = new Object[3];
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    tableModel.addRow(visiteur);
                 while(rs.next()){
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    tableModel.addRow(visiteur);   
+                }
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+}
+/*public void Lister(){
+        try {
+            AccesBDD moi = new AccesBDD();
+            ResultSet rs;
+            rs = moi.getlesVisiteurs();
+            
+            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
+            if(rs.first()){
+                Object[] visiteur = new Object[9];
                     visiteur[0]=rs.getString(1);
                     visiteur[1]=rs.getString(2);
                     visiteur[2]=rs.getString(3);
@@ -179,11 +200,20 @@ public class Application extends javax.swing.JFrame {
                     visiteur[7]=rs.getString(8);
                     visiteur[8]=rs.getDate(9);
                     tableModel.addRow(visiteur);
-                    
+                while(rs.next()){
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    visiteur[3]=rs.getString(4);
+                    visiteur[4]=rs.getString(5);
+                    visiteur[5]=rs.getString(6);
+                    visiteur[6]=rs.getString(7);
+                    visiteur[7]=rs.getString(8);
+                    visiteur[8]=rs.getDate(9);
+                    tableModel.addRow(visiteur);   
                 }
             }
         } catch (SQLException ex) {
             Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
         }
-    }
-}
+    }*/
