@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package pages;
+import javax.swing.JList;
+import projet_frais.AccesBDD;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -22,6 +24,8 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
+        //AccesBDD moi = new AccesBDD();
+        //list = (JList<String>) moi.getlesVisiteurs();
         Lister();
         
     }
@@ -103,6 +107,11 @@ public class Application extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
                 .addComponent(btnAjouter)
                 .addGap(72, 72, 72))
+                        .addComponent(jScrollPane1)
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -129,7 +138,7 @@ public class Application extends javax.swing.JFrame {
 
     private void btConsulterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btConsulterActionPerformed
      consulter cons = new consulter();
-     cons.setVisible(true);  
+     cons.setVisible(true);  //vers la page consulter
     }//GEN-LAST:event_btConsulterActionPerformed
 
     private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
@@ -140,6 +149,7 @@ public class Application extends javax.swing.JFrame {
     private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_rechercheActionPerformed
+    
 
     /**
      * @param args the command line arguments
