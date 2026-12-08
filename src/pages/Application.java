@@ -3,6 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package pages;
+import javax.swing.JList;
+import projet_frais.AccesBDD;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.table.DefaultTableModel;
+import projet_frais.AccesBDD;
 
 /**
  *
@@ -15,6 +24,10 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
+        //AccesBDD moi = new AccesBDD();
+        //list = (JList<String>) moi.getlesVisiteurs();
+        Lister();
+        
     }
 
     /**
@@ -26,21 +39,117 @@ public class Application extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jSpinner1 = new javax.swing.JSpinner();
+        btnAjouter = new javax.swing.JButton();
+        btConsulter = new javax.swing.JButton();
+        recherche = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        btnAjouter.setText("Ajouter");
+        btnAjouter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAjouterActionPerformed(evt);
+            }
+        });
+
+        btConsulter.setText("Consulter");
+        btConsulter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btConsulterActionPerformed(evt);
+            }
+        });
+
+        recherche.addContainerListener(new java.awt.event.ContainerAdapter() {
+            public void componentAdded(java.awt.event.ContainerEvent evt) {
+                rechercheComponentAdded(evt);
+            }
+        });
+        recherche.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rechercheActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setText("Recherche");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Nom", "Prenom"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                            .addComponent(recherche))
+                        .addContainerGap())))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(68, 68, 68)
+                .addComponent(btConsulter)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
+                .addComponent(btnAjouter)
+                .addGap(72, 72, 72))
+                        .addComponent(jScrollPane1)
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addGap(3, 3, 3)
+                .addComponent(recherche, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(40, 40, 40)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btConsulter)
+                    .addComponent(btnAjouter))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void rechercheComponentAdded(java.awt.event.ContainerEvent evt) {//GEN-FIRST:event_rechercheComponentAdded
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rechercheComponentAdded
+
+    private void btConsulterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btConsulterActionPerformed
+     consulter cons = new consulter();
+     cons.setVisible(true);  //vers la page consulter
+    }//GEN-LAST:event_btConsulterActionPerformed
+
+    private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
+     ajouter aj = new ajouter();
+     aj.setVisible(true);            //vers page ajouter   
+    }//GEN-LAST:event_btnAjouterActionPerformed
+
+    private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rechercheActionPerformed
+    
 
     /**
      * @param args the command line arguments
@@ -48,5 +157,73 @@ public class Application extends javax.swing.JFrame {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btConsulter;
+    private javax.swing.JButton btnAjouter;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSpinner jSpinner1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField recherche;
     // End of variables declaration//GEN-END:variables
+
+    public void Lister(){
+        try {
+            AccesBDD moi = new AccesBDD();
+            ResultSet rs;
+            rs = moi.getlesVisiteurs();
+            
+            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
+            if(rs.first()){
+                Object[] visiteur = new Object[3];
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    tableModel.addRow(visiteur);
+                while(rs.next()){
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    tableModel.addRow(visiteur);   
+                }
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
 }
+/*public void Lister(){
+        try {
+            AccesBDD moi = new AccesBDD();
+            ResultSet rs;
+            rs = moi.getlesVisiteurs();
+            
+            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
+            if(rs.first()){
+                Object[] visiteur = new Object[9];
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    visiteur[3]=rs.getString(4);
+                    visiteur[4]=rs.getString(5);
+                    visiteur[5]=rs.getString(6);
+                    visiteur[6]=rs.getString(7);
+                    visiteur[7]=rs.getString(8);
+                    visiteur[8]=rs.getDate(9);
+                    tableModel.addRow(visiteur);
+                while(rs.next()){
+                    visiteur[0]=rs.getString(1);
+                    visiteur[1]=rs.getString(2);
+                    visiteur[2]=rs.getString(3);
+                    visiteur[3]=rs.getString(4);
+                    visiteur[4]=rs.getString(5);
+                    visiteur[5]=rs.getString(6);
+                    visiteur[6]=rs.getString(7);
+                    visiteur[7]=rs.getString(8);
+                    visiteur[8]=rs.getDate(9);
+                    tableModel.addRow(visiteur);   
+                }
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }*/
