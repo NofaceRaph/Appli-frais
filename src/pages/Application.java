@@ -9,7 +9,9 @@ import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import projet_frais.AccesBDD;
 
 /**
@@ -23,8 +25,7 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
-        Lister();
-        
+        Lister();      
     }
 
     /**
@@ -147,7 +148,16 @@ public class Application extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAjouterActionPerformed
 
     private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
-        // TODO add your handling code here:
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(model);
+        jTable1.setRowSorter(sorter);
+        
+        String texte = recherche.getText().trim();
+        if(texte.isEmpty()){
+            sorter.setRowFilter(null);
+        }else{
+            sorter.setRowFilter(RowFilter.regexFilter("(?i)"+java.util.regex.Pattern.quote(texte)));
+        }
     }//GEN-LAST:event_rechercheActionPerformed
 
     /**
