@@ -25,7 +25,7 @@ public class consulter extends javax.swing.JFrame {
     }
     
     /**
-     *
+     * Creates new form consulter
      * @param idSelectionne l'id de la ligne selectionne dans l'application
      */
     public consulter(String idSelectionne) {
@@ -217,7 +217,7 @@ public class consulter extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
 
     /**
-     *
+     * Met toutes les informations des visiteurs sur la page
      * @param idVisiteur l'id du Visiteur
      */
     public void Info(String idVisiteur){

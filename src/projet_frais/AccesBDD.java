@@ -152,7 +152,7 @@ public class AccesBDD {
    }
 
     /**
-     * Génère un login aléatoire
+     * Génère un login grâce à la première lettre du prenom et toutes les lettres du nom, si un login existe déjà on lui ajoute + 1 à la fin
      * @param prenom prenom Renvoie les visiteurs dans la BDD
      * @param nom nom du visiteur
      * @return Renvoie le login générer avec le nom et prénom
