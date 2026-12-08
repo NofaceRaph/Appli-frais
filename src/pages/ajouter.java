@@ -29,11 +29,9 @@ public class ajouter extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jSpinner1 = new javax.swing.JSpinner();
         lblAjouter = new javax.swing.JLabel();
         nomVisiteur = new javax.swing.JTextField();
         prenomVisiteur = new javax.swing.JTextField();
-        prenomVisiteur1 = new javax.swing.JTextField();
         dateVisiteur = new javax.swing.JTextField();
         cpVisiteur = new javax.swing.JTextField();
         idVisiteur = new javax.swing.JTextField();
@@ -226,19 +224,7 @@ public class ajouter extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_dateVisiteurActionPerformed
 
-    /**
-     * @param cpVisiteur code postal du visiteur à ajouter
-     * @param dateVisiteur date de début du visiteur à ajouter
-     * @param idVisiteur id du visiteur à ajouter
-     * @param nomVisiteur nom du visiteur à ajouter
-     * @param prenomVisiteur prenom du visiteur à ajouter
-     * @param villeVisiteur ville où habite le visiteur à ajouter
-     * @param adresseVisiteur adresse du visiteur à ajouter
-     * @param btnRetour button pour revenir à la page principale
-     * @param btnAjouter button pour ajouter un visiteur
-     * 
-     */
-    
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField adresseVisiteur;
@@ -247,7 +233,6 @@ public class ajouter extends javax.swing.JFrame {
     private javax.swing.JTextField cpVisiteur;
     private javax.swing.JTextField dateVisiteur;
     private javax.swing.JTextField idVisiteur;
-    private javax.swing.JSpinner jSpinner1;
     private javax.swing.JLabel lblAdresse;
     private javax.swing.JLabel lblAjouter;
     private javax.swing.JLabel lblCp;
@@ -258,7 +243,6 @@ public class ajouter extends javax.swing.JFrame {
     private javax.swing.JLabel lblVille;
     private javax.swing.JTextField nomVisiteur;
     private javax.swing.JTextField prenomVisiteur;
-    private javax.swing.JTextField prenomVisiteur1;
     private javax.swing.JTextField villeVisiteur;
     // End of variables declaration//GEN-END:variables
 }

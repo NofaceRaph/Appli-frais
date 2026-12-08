@@ -160,10 +160,6 @@ public class Application extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_rechercheActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btConsulter;
