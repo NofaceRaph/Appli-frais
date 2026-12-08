@@ -174,9 +174,8 @@ public class ajouter extends javax.swing.JFrame {
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(prenomVisiteur, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGap(0, 0, Short.MAX_VALUE)))))))
-                .addGap(76, 76, 76))
-        );
+                                        .addGap(0, 0, Short.MAX_VALUE))))));
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -216,9 +215,7 @@ public class ajouter extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRetour)
-                    .addComponent(jButton1))
-                .addContainerGap(46, Short.MAX_VALUE))
-        );
+                    .addComponent(jButton1)));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
