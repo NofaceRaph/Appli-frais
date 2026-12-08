@@ -9,12 +9,18 @@ import java.util.logging.Logger;
 import java.sql.Date;
 import java.util.*;
 
-
+/**
+ *
+ * @author tboyer
+ */
 public class AccesBDD {
     
     private Connection connexion;
     
-    //Connexion à la BDD
+
+    /**
+     *Connexion à la BDD
+     */
     public AccesBDD(){
     Properties config = new Properties();
         try (FileInputStream fichier =
@@ -46,11 +52,18 @@ public class AccesBDD {
         }
    }
     
-   public Connection getConnection(){
+    /**
+     *
+     * @return
+     */
+    public Connection getConnection(){
        return connexion;
    }
-   
-   // Sélectionne les visiteurs dans la BDD
+
+    /**
+     *Renvoie les visiteurs dans la BDD
+     * @return
+     */
    public ResultSet getlesVisiteurs(){
        ResultSet result = null;
        Statement statement;
@@ -66,7 +79,12 @@ public class AccesBDD {
        return result;
    }
    
-   // Sélectionne un visiteur dans la BDD
+
+    /**
+     * Renvoie un visiteur dans la BDD
+     * @param id
+     * @return
+     */
    public ResultSet getVisiteur(String id){
        ResultSet result = null;
        String sql = "SELECT * FROM visiteur WHERE id = ?";
@@ -82,7 +100,18 @@ public class AccesBDD {
        return result;
    }
    
-   // Ajoute un visiteur dans la BDD
+
+    /**
+     *Ajoute un visiteur dans la BDD
+     * @param id
+     * @param nom
+     * @param prenom
+     * @param adresse
+     * @param cp
+     * @param ville
+     * @param dateEmbauche
+     * @return
+     */
    public int ajoutVisiteur(String id, String nom,String prenom,String adresse,String cp,String ville,Date dateEmbauche){
        String sql="INSERT INTO visiteur (id, nom, prenom, login, mdp, adresse, cp, ville, dateEmbauche) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
        int rowsInserted = 0;
@@ -106,7 +135,11 @@ public class AccesBDD {
        return rowsInserted ;
    }
    
-   // Génère un mot de passe aleatoire
+
+    /**
+     * Génère un mot de passe aleatoire
+     * @return
+     */
    public StringBuilder genererMDP(){
        String c = "abcdefghijklmnopqrstuvwxyz0123456789";
        Random r = new Random();
@@ -117,7 +150,14 @@ public class AccesBDD {
        }
        return mdp;
    }
-   // Génère un login aléatoire
+
+    /**
+     * Génère un login aléatoire
+     * @param prenom
+     * @param nom
+     * @return
+     * @throws SQLException
+     */
    public String genererLogin(String prenom, String nom) throws SQLException{
        String login = prenom.substring(0,1).toLowerCase()+nom.toLowerCase().replaceAll("\\s+", "");
        String loginCandidat = login;
@@ -146,6 +186,14 @@ public class AccesBDD {
          return false;
      }
     
+
+    /**
+     * Renvoie un utilisateur dans la BDD
+     * @param login
+     * @param mdp
+     * @return
+     * @throws SQLException
+     */
     public ResultSet getUtilisateur(String login,String mdp)throws SQLException{
         String sql = "SELECT login, mdp FROM utilRH WHERE login = ? AND mdp = ?";
         PreparedStatement statement = connexion.prepareStatement(sql);
