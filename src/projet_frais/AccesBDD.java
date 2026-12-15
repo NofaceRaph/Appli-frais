@@ -39,7 +39,6 @@ public class AccesBDD {
                 password
         );
         
-        System.out.println("Connexion réussie !");
         } catch (IOException e){
             System.out.println(
                     "Erreur de lecture du fichier de configuration : "

@@ -60,6 +60,7 @@ public class consulter extends javax.swing.JFrame {
         id = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Consulter");
 
         labelId.setText("Id :");
 
