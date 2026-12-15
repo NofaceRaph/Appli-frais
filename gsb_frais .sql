@@ -38,7 +38,7 @@ CREATE TABLE `utilrh` (
 --
 
 INSERT INTO `utilrh` (`id`, `login`, `mdp`) VALUES
-(1, 'jean', 'pascal'),
+(1, 'Jean', 'uR1lMdo8'),
 (2, 'Marie', 'Rtboat16'),
 (3, 'Yves', 'biSwcat28');
 
