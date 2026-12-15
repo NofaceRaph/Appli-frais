@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package pages;
+import javax.swing.JList;
+import projet_frais.AccesBDD;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -25,8 +27,11 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
-        Lister();      
-    }
+    
+        //AccesBDD moi = new AccesBDD();
+        //list = (JList<String>) moi.getlesVisiteurs();
+        Lister();
+        
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -106,6 +111,11 @@ public class Application extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
                 .addComponent(btnAjouter)
                 .addGap(72, 72, 72))
+                        .addComponent(jScrollPane1)
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -160,6 +170,7 @@ public class Application extends javax.swing.JFrame {
             sorter.setRowFilter(RowFilter.regexFilter("(?i)"+java.util.regex.Pattern.quote(texte)));
         }
     }//GEN-LAST:event_rechercheActionPerformed
+    
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
