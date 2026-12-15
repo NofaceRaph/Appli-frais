@@ -9,12 +9,18 @@ import java.util.logging.Logger;
 import java.sql.Date;
 import java.util.*;
 
-
+/**
+ *
+ * @author tboyer
+ */
 public class AccesBDD {
     
     private Connection connexion;
     
-    //Connexion à la BDD
+
+    /**
+     *Connexion à la BDD
+     */
     public AccesBDD(){
     Properties config = new Properties();
         try (FileInputStream fichier =
@@ -33,7 +39,6 @@ public class AccesBDD {
                 password
         );
         
-        System.out.println("Connexion réussie !");
         } catch (IOException e){
             System.out.println(
                     "Erreur de lecture du fichier de configuration : "
@@ -46,11 +51,18 @@ public class AccesBDD {
         }
    }
     
-   public Connection getConnection(){
+    /**
+     *
+     * @return la connexion
+     */
+    public Connection getConnection(){
        return connexion;
    }
-   
-   // Sélectionne les visiteurs dans la BDD
+
+    /**
+     *
+     * @return Renvoie les visiteurs dans la BDD
+     */
    public ResultSet getlesVisiteurs(){
        ResultSet result = null;
        Statement statement;
@@ -66,7 +78,39 @@ public class AccesBDD {
        return result;
    }
    
-   // Ajoute un visiteur dans la BDD
+
+    /**
+     * 
+     * @param id id du visiteur
+     * @return Renvoie un visiteur dans la BDD
+     */
+   public ResultSet getVisiteur(String id){
+       ResultSet result = null;
+       String sql = "SELECT * FROM visiteur WHERE id = ?";
+        try {
+            PreparedStatement statement = connexion.prepareStatement(sql);
+            statement.setString(1,id);
+            result = statement.executeQuery();
+            return result;
+        }
+        catch (SQLException ex) {
+            Logger.getLogger(AccesBDD.class.getName()).log(Level.SEVERE, null, ex);
+        }
+       return result;
+   }
+   
+
+    /**
+     *Ajoute un visiteur dans la BDD
+     * @param id id du visiteur
+     * @param nom nom du visiteur
+     * @param prenom prenom du visiteur
+     * @param adresse adresse du visiteur
+     * @param cp code postal
+     * @param ville ville où habite
+     * @param dateEmbauche date de début
+     * @return Renvoie une ligne à ajouter dans la BDD
+     */
    public int ajoutVisiteur(String id, String nom,String prenom,String adresse,String cp,String ville,Date dateEmbauche){
        String sql="INSERT INTO visiteur (id, nom, prenom, login, mdp, adresse, cp, ville, dateEmbauche) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
        int rowsInserted = 0;
@@ -90,7 +134,11 @@ public class AccesBDD {
        return rowsInserted ;
    }
    
-   // Génère un mot de passe aleatoire
+
+    /**
+     * Génère un mot de passe aleatoire
+     * @return Renvoie le mot de passe générer aléatoirement
+     */
    public StringBuilder genererMDP(){
        String c = "abcdefghijklmnopqrstuvwxyz0123456789";
        Random r = new Random();
@@ -101,7 +149,14 @@ public class AccesBDD {
        }
        return mdp;
    }
-   // Génère un login aléatoire
+
+    /**
+     * Génère un login grâce à la première lettre du prenom et toutes les lettres du nom, si un login existe déjà on lui ajoute + 1 à la fin
+     * @param prenom prenom Renvoie les visiteurs dans la BDD
+     * @param nom nom du visiteur
+     * @return Renvoie le login générer avec le nom et prénom
+     * @throws SQLException SQL
+     */
    public String genererLogin(String prenom, String nom) throws SQLException{
        String login = prenom.substring(0,1).toLowerCase()+nom.toLowerCase().replaceAll("\\s+", "");
        String loginCandidat = login;
@@ -129,7 +184,21 @@ public class AccesBDD {
          }
          return false;
      }
-   
-}
-            
     
+
+    /**
+     * Renvoie un utilisateur dans la BDD
+     * @param login login de l'utilisateur
+     * @param mdp mdp de l'utilisateur
+     * @return Renvoie le login et mot de passe de l'utilisateur
+     * @throws SQLException SQL
+     */
+    public ResultSet getUtilisateur(String login,String mdp)throws SQLException{
+        String sql = "SELECT login, mdp FROM utilRH WHERE login = ? AND mdp = ?";
+        PreparedStatement statement = connexion.prepareStatement(sql);
+        statement.setString(1,login);
+        statement.setString(2,mdp);
+        return statement.executeQuery();
+   }
+    
+}  

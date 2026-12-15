@@ -10,7 +10,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import projet_frais.AccesBDD;
 
 /**
@@ -24,11 +27,11 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
+    
         //AccesBDD moi = new AccesBDD();
         //list = (JList<String>) moi.getlesVisiteurs();
         Lister();
         
-    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -48,6 +51,7 @@ public class Application extends javax.swing.JFrame {
         jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Liste");
 
         btnAjouter.setText("Ajouter");
         btnAjouter.addActionListener(new java.awt.event.ActionListener() {
@@ -137,8 +141,16 @@ public class Application extends javax.swing.JFrame {
     }//GEN-LAST:event_rechercheComponentAdded
 
     private void btConsulterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btConsulterActionPerformed
-     consulter cons = new consulter();
-     cons.setVisible(true);  //vers la page consulter
+     int ligne =jTable1.getSelectedRow();
+     
+     if (ligne != -1){
+         String idSelectionne = jTable1.getValueAt(ligne, 0).toString();
+         consulter cons = new consulter(idSelectionne);
+        cons.setVisible(true); 
+     }else{
+    
+     JOptionPane.showMessageDialog(this, "Veuillez sélectionner une ligne.");
+     }
     }//GEN-LAST:event_btConsulterActionPerformed
 
     private void btnAjouterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAjouterActionPerformed
@@ -147,14 +159,19 @@ public class Application extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAjouterActionPerformed
 
     private void rechercheActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rechercheActionPerformed
-        // TODO add your handling code here:
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(model);
+        jTable1.setRowSorter(sorter);
+        
+        String texte = recherche.getText().trim();
+        if(texte.isEmpty()){
+            sorter.setRowFilter(null);
+        }else{
+            sorter.setRowFilter(RowFilter.regexFilter("(?i)"+java.util.regex.Pattern.quote(texte)));
+        }
     }//GEN-LAST:event_rechercheActionPerformed
     
 
-    /**
-     * @param args the command line arguments
-     */
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btConsulter;
@@ -166,6 +183,9 @@ public class Application extends javax.swing.JFrame {
     private javax.swing.JTextField recherche;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Fais une liste des visiteurs
+     */
     public void Lister(){
         try {
             AccesBDD moi = new AccesBDD();
@@ -191,39 +211,3 @@ public class Application extends javax.swing.JFrame {
         }
     }
 }
-/*public void Lister(){
-        try {
-            AccesBDD moi = new AccesBDD();
-            ResultSet rs;
-            rs = moi.getlesVisiteurs();
-            
-            DefaultTableModel tableModel = (DefaultTableModel)jTable1.getModel();
-            if(rs.first()){
-                Object[] visiteur = new Object[9];
-                    visiteur[0]=rs.getString(1);
-                    visiteur[1]=rs.getString(2);
-                    visiteur[2]=rs.getString(3);
-                    visiteur[3]=rs.getString(4);
-                    visiteur[4]=rs.getString(5);
-                    visiteur[5]=rs.getString(6);
-                    visiteur[6]=rs.getString(7);
-                    visiteur[7]=rs.getString(8);
-                    visiteur[8]=rs.getDate(9);
-                    tableModel.addRow(visiteur);
-                while(rs.next()){
-                    visiteur[0]=rs.getString(1);
-                    visiteur[1]=rs.getString(2);
-                    visiteur[2]=rs.getString(3);
-                    visiteur[3]=rs.getString(4);
-                    visiteur[4]=rs.getString(5);
-                    visiteur[5]=rs.getString(6);
-                    visiteur[6]=rs.getString(7);
-                    visiteur[7]=rs.getString(8);
-                    visiteur[8]=rs.getDate(9);
-                    tableModel.addRow(visiteur);   
-                }
-            }
-        } catch (SQLException ex) {
-            Logger.getLogger(Application.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }*/
