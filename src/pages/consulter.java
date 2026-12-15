@@ -57,8 +57,7 @@ public class consulter extends javax.swing.JFrame {
         Ville = new javax.swing.JLabel();
         cp = new javax.swing.JLabel();
         dateEmbauche = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextPane1 = new javax.swing.JTextPane();
+        id = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Consulter");
@@ -96,7 +95,7 @@ public class consulter extends javax.swing.JFrame {
 
         dateEmbauche.setText("insertDate");
 
-        jScrollPane1.setViewportView(jTextPane1);
+        id.setText("insertID");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -122,8 +121,6 @@ public class consulter extends javax.swing.JFrame {
                                     .addComponent(dateEmbauche))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(labelPrenom, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(prenom)))
                                     .addComponent(prenom)
                                     .addComponent(labelPrenom, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(layout.createSequentialGroup()
@@ -143,14 +140,11 @@ public class consulter extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(40, 40, 40)
                 .addComponent(labelId)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addComponent(jLabel9))
-                    .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(id)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(labelNom, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(labelPrenom))
@@ -158,23 +152,6 @@ public class consulter extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(nom)
                     .addComponent(prenom))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(labelAdrr)
-                    .addComponent(labelVille)
-                    .addComponent(labelCp))
-                .addGap(10, 10, 10)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel12)
-                    .addComponent(Ville)
-                    .addComponent(cp))
-                .addGap(37, 37, 37)
-                .addComponent(labelEmbauche)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(dateEmbauche)
-                    .addComponent(btnReturn))
-                .addContainerGap(29, Short.MAX_VALUE))
                 .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -208,6 +185,7 @@ public class consulter extends javax.swing.JFrame {
         Ville.getAccessibleContext().setAccessibleName("Ville");
         cp.getAccessibleContext().setAccessibleName("CP");
         dateEmbauche.getAccessibleContext().setAccessibleName("DateEmbauche");
+        id.getAccessibleContext().setAccessibleName("id");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -226,11 +204,8 @@ public class consulter extends javax.swing.JFrame {
     private javax.swing.JButton btnReturn;
     private javax.swing.JLabel cp;
     private javax.swing.JLabel dateEmbauche;
-    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel id;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextPane jTextPane1;
     private javax.swing.JLabel labelAdrr;
     private javax.swing.JLabel labelCp;
     private javax.swing.JLabel labelEmbauche;
