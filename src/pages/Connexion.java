@@ -102,12 +102,12 @@ public class Connexion extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        String identifiant = jTextField1.getText();
+        String identifiant = jTextField1.getText().toLowerCase();
         String motDePasse = jPasswordField1.getText();
         
         try{
             AccesBDD moi = new AccesBDD();
-            ResultSet rs = moi.getUtilisateur(identifiant, motDePasse);
+            ResultSet rs = moi.getUtilisateur(identifiant.toLowerCase(), motDePasse);
             if(rs != null && rs.next()){
                 Application cons = new Application();
                 cons.setVisible(true);
