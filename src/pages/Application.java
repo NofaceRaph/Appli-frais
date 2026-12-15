@@ -27,11 +27,10 @@ public class Application extends javax.swing.JFrame {
      */
     public Application() {
         initComponents();
-    
         //AccesBDD moi = new AccesBDD();
         //list = (JList<String>) moi.getlesVisiteurs();
         Lister();
-        
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -111,11 +110,6 @@ public class Application extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
                 .addComponent(btnAjouter)
                 .addGap(72, 72, 72))
-                        .addComponent(jScrollPane1)
-                        .addContainerGap())
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
